@@ -253,14 +253,39 @@ Print, in this order:
    ```
    ordered by file then line. Target 0 to 10 comments; a PR that earns
    more than 10 usually needs the split request instead.
+   A comment that spans lines is headed `path/to/file.go:120-123`. A
+   suggestion block replaces every line in that range, so the range must
+   cover exactly the lines the suggestion rewrites; a single-line header
+   replaces only that line.
 5. **Verdict**: approve / approve to unblock / comment / request changes,
    with the one-sentence reason.
+6. **Findings as JSON**, last, so tools (Poracle) can post the comments
+   without re-reading the prose. One object per inline comment, same order,
+   in a fenced ```json block:
+   ```json
+   [
+     {
+       "file": "path/to/file.go",
+       "line": 123,
+       "start_line": 120,
+       "summary": "<comment text exactly as above, suggestion block included>",
+       "failure_scenario": "<one sentence on the consequence, or \"\">",
+       "severity": "critical | high | medium | low"
+     }
+   ]
+   ```
+   `line` is the new-side line number, or null for a body-only finding.
+   `start_line` is the first line of a multi-line comment and is omitted
+   for single-line comments; for a suggestion block it is the first line
+   the suggestion replaces.
+   Severity is the impact of the consequence on users or data, not how
+   certain you are. An empty review is `[]`.
 
 With `--post`, create the pending review:
 
 ```bash
 jq -n --arg sha "$HEAD_SHA" --arg body "$BODY" \
-  --argjson comments '[{"path":"...","line":123,"side":"RIGHT","body":"..."}]' \
+  --argjson comments '[{"path":"...","line":123,"side":"RIGHT","start_line":120,"start_side":"RIGHT","body":"..."}]' \
   '{commit_id: $sha, body: $body, comments: $comments}' \
   | gh api -X POST repos/<repo>/pulls/<n>/reviews --input -
 ```
