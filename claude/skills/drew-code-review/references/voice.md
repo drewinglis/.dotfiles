@@ -13,7 +13,7 @@ for a comment, but he does flag his own uncertainty when it is real.
 - "Let's inline this:"
 - "Can we use the LD SDK here instead of using the HTTP api?"
 - "Is this right? I'm surprised that this was working previously..."
-- "This is a little sus. It doesn't seem like we should have to provide this."
+- "This is a little suspicious. It doesn't seem like we should have to provide this."
 - "This seems wrong, I'm curious why you changed this?"
 - "Maybe I'm confused, but I think if there's a release policy that applies to a flag release, we will show it on both forms, which is a bug..."
 
@@ -101,10 +101,7 @@ An untagged comment is expected to be addressed. He marks everything else:
 
 - `nit:` — "nit: it would be nice to move this above `GetReleasePoliciesForMetricGroups` for consistency."
 - `style:` — "style: use capital SQL keywords"
-- `[very optional]` — "[very optional] these feel like they could be moved to a constants file. 🤔"
-- `[no action needed]` — "[no action needed] Do stages also need a status? 🤔 Probably not on the frontend?"
 - `[not blocking]` — "[not blocking] the comments might be a little verbose"
-- `aside` — "aside: using `UNSPECIFIED` as the default value for enums is a proto best practice. <link>"
 - `FYI` — "FYI: this nests `concurrently` two levels deep … Seems like this is okay, but just wanted to flag."
 - "(not expecting action, just observing)" — "This might be getting to the point where it would be better to break it up. (not expecting action, just observing)"
 - `[human]` — when a model-written finding follows and he wants to separate his own ask from it.
