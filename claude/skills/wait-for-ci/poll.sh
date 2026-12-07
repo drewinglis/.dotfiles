@@ -43,7 +43,8 @@ if [ "$host" = github.com ]; then
     s=$(gh api "repos/$repo/commits/$sha/status?per_page=100" --jq \
       '{total_count, statuses: [.statuses[] | {context, state, description}]}') || return 1
     r=$(gh api --paginate "repos/$repo/commits/$sha/check-runs?per_page=100" \
-      --jq '.check_runs[] | {name, status, conclusion}' | jq -s .) || return 1
+      --jq '.check_runs[] | {id, app: .app.id, name, status, conclusion}' |
+      jq -s 'group_by([.app, .name]) | map(max_by(.id))') || return 1
     printf '%s\n%s\n' "$s" "$r" | jq -s '
       .[0] as $s | .[1] as $r
       | if ($s.statuses | length) != $s.total_count

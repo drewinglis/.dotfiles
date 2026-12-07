@@ -46,7 +46,9 @@ show the failing or pending checks; don't summarize them away.
 ## Forges
 
 - **github.com** uses `gh api`: combined commit statuses plus check-runs,
-  paginated.
+  paginated. Only the newest check-run per app and name counts, so a run
+  cancelled because the check was re-triggered (e.g. on ready-for-review)
+  doesn't read as a failure.
 - **Any other host** goes through the `tea` login whose URL host or SSH host
   matches the remote, so a separate SSH host still finds the right login.
   It reads the combined `/status`, which already collapses each context
