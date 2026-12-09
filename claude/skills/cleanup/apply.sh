@@ -10,10 +10,10 @@
 #
 # Sweep targets go first, since a session worktree can sit inside the primary
 # one, and a worktree that still contains another is never removed. For each
-# target: bazel clean (if the worktree uses Bazel), git worktree remove (never
-# --force), prune, then force-delete its branches. A target whose removal
-# fails is reported and its branches are left alone. Exits non-zero if
-# anything failed.
+# target: bazel clean and shutdown (if the worktree uses Bazel), git worktree
+# remove (never --force), prune, then force-delete its branches. A target
+# whose removal fails is reported and its branches are left alone. Exits
+# non-zero if anything failed.
 
 set -uo pipefail
 
@@ -73,8 +73,12 @@ while IFS= read -r t; do
     fi
     if [[ $bazel == true ]]; then
       if ! command -v bazel >/dev/null; then say "✗ Bazel clean: failed: bazel not on PATH ($label)"
-      elif out=$(cd "$wt" && bazel clean --expunge 2>&1); then say "✓ Bazel clean: ran ($label)"
-      else say "✗ Bazel clean: failed: ${out##*$'\n'} ($label)"; fi
+      else
+        if out=$(cd "$wt" && bazel clean --expunge 2>&1); then say "✓ Bazel clean: ran ($label)"
+        else say "✗ Bazel clean: failed: ${out##*$'\n'} ($label)"; fi
+        if out=$(cd "$wt" && bazel shutdown 2>&1); then say "✓ Bazel shutdown: ran ($label)"
+        else say "✗ Bazel shutdown: failed: ${out##*$'\n'} ($label)"; fi
+      fi
     fi
     cd "$parent" || { say "✗ Cannot cd to $parent"; FAILED=1; continue; }
     if ! out=$(git -C "$parent" worktree remove "$wt" 2>&1); then

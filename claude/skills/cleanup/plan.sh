@@ -358,7 +358,7 @@ jq -r --arg plan "$PLAN_FILE" --arg script_dir "$SCRIPT_DIR" '
     "  PR:        \($p | pr_line)",
     "", "  settings.local.json additions to merge into parent:",
     ($p | settings_lines("    ")),
-    "", "  Bazel clean: \(if $p.bazel then "yes — bazel clean --expunge will run in the worktree" else "n/a" end)"
+    "", "  Bazel clean: \(if $p.bazel then "yes — bazel clean --expunge and bazel shutdown will run in the worktree" else "n/a" end)"
    else "  Primary target: none (invoked from the parent repo — sweep only)" end),
   (if .arg == "" then "", sweep("agent"; "Sub-agent worktrees to sweep"), "",
     sweep("session"; "Session worktrees in this repo"), "", sweep("other-repo"; "Other-repo worktrees to sweep") else empty end),
