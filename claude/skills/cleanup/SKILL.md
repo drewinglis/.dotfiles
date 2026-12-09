@@ -97,7 +97,7 @@ commits not on any remote, or "no commits, never pushed".
 
 `apply.sh` handles sweep targets before the primary one, refuses to
 remove a worktree that still contains another registered worktree, and
-runs `bazel clean --expunge` where applicable, `git worktree remove`
-(never forced) and `prune`, `git branch -D` for each
-planned branch, and the settings merge when asked. Failures are
+runs `bazel clean --expunge` and `bazel shutdown` where applicable,
+`git worktree remove` (never forced) and `prune`, `git branch -D` for
+each planned branch, and the settings merge when asked. Failures are
 reported per target and the rest continues.
