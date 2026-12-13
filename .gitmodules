@@ -4,9 +4,6 @@
 [submodule "vim/bundle/vim-colors-solarized"]
 	path = vim/bundle/vim-colors-solarized
 	url = git@github.com:altercation/vim-colors-solarized.git
-[submodule "vim/bundle/vim-scriptease"]
-	path = vim/bundle/vim-scriptease
-	url = git@github.com:tpope/vim-scriptease.git
 [submodule "vim/bundle/vim-sensible"]
 	path = vim/bundle/vim-sensible
 	url = git@github.com:tpope/vim-sensible.git
