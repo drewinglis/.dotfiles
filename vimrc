@@ -99,9 +99,6 @@ augroup drewinglis_generic_autocmds
   # automatically reload files that change on disk
   autocmd BufEnter,BufWinEnter,CursorHold * :checktime
 
-  # set .hamlc ft
-  autocmd BufRead,BufNewFile *.hamlc setfiletype haml
-
   # set .proto.jinja ft
   autocmd BufRead,BufNewFile *.proto.jinja setfiletype proto
 
