@@ -1,7 +1,5 @@
 alias app='cd $(git rev-parse --git-dir)/..'
 
-alias be='bundle exec'
-
 alias bw-set-session='export BW_SESSION="$(bw unlock --raw)"'
 
 alias cl='./node_modules/.bin/coffeelint $(find ./* -name "*.coffee" -not -path "./node_modules/*")'
@@ -22,8 +20,6 @@ alias egrep='egrep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias igrep='grep -i'
 alias rg='grep -r --exclude="*.swp" --exclude=tags'
-alias erg='rg --exclude-dir _site --exclude js/application.js'
-alias jrg='rg --exclude-dir _site'
 alias nrg='rg --exclude-dir node_modules'
 alias rrg='rg --exclude-dir log --exclude-dir tmp --exclude-dir vendor'
 
@@ -72,7 +68,6 @@ alias grso='git remote show origin'
 alias hello='echo hello'
 alias hostedit='sudo vim /etc/hosts'
 alias irssi='TERM=screen-256color irssi'
-alias jsw='[[ -f .bundle/config ]] && bundle exec jekyll serve -w || jekyll serve -w'
 
 # aliases for ls
 if is_darwin; then
