@@ -29,14 +29,6 @@ function display_git_branch() {
   printf ' [%b%s%b]' "${color}" "${branch}" "${ESCAPE_END}"
 }
 
-function prompt_command() {
-  # this is a fucking stupid hack
-  if [[ ! -z "$TMUX" ]]; then
-    tmux refresh-client
-  fi
-}
-PROMPT_COMMAND=prompt_command
-
 function maybe_display_hostname() {
   if [[ -n "$SSH_CONNECTION" ]]; then
     printf "\\h: "
