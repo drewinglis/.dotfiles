@@ -17,9 +17,6 @@ alias grep='grep --color=auto'
 alias egrep='egrep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias igrep='grep -i'
-alias rg='grep -r --exclude="*.swp" --exclude=tags'
-alias nrg='rg --exclude-dir node_modules'
-alias rrg='rg --exclude-dir log --exclude-dir tmp --exclude-dir vendor'
 
 # aliases for git
 # The git_alias function condenses:
@@ -63,10 +60,6 @@ alias gr='cd "$(git rev-parse --show-toplevel)"'
 # my shell load time is already too high.
 alias grso='git remote show origin'
 
-alias hello='echo hello'
-alias hostedit='sudo vim /etc/hosts'
-alias irssi='TERM=screen-256color irssi'
-
 # aliases for ls
 if is_darwin; then
   alias ls='ls -G'
@@ -79,7 +72,6 @@ alias ll='ls -l'
 alias lah='ls -lah'
 
 is_darwin && alias md5sum='md5 -r'
-alias octave='octave -qf'
 alias _open-pr='open $(git push-url $(git upstream | cut -d "/" -f1) | sed -e "s,git@\\(.*\\):,https://\1/," | sed "s/.git$//")/compare/$(git current-branch)?expand=1'
 alias open-pr='_open-pr 2>/dev/null || (git branch -u origin/main && _open-pr)'
 
@@ -94,11 +86,7 @@ alias RLX=rlx
 alias tad='tmux attach -d'
 alias tda='tmux detach-client -a'
 alias ssh-add='if ! ssh-add; then eval "$(ssh-agent)" && ssh-add; fi'
-alias sqlite='sqlite3'
 alias v='vim'
-
-[[ -f '/usr/local/bin/vault' ]] && complete -C /usr/local/bin/vault vault
-[[ -f '/opt/homebrew/bin/vault' ]] && complete -C /opt/homebrew/bin/vault vault
 
 alias xin='xclip -selection clipboard'
 alias xout='xclip -o -selection clipboard'
