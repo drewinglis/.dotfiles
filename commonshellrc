@@ -40,7 +40,6 @@ alias is_darwin='test $(uname -s) == "Darwin"'
 command -v whence >/dev/null 2>&1 || alias whence="command -v"
 
 add_to_path_if_exists "${HOME}/bin"
-add_to_path_if_exists "${HOME}/.rvm/bin"
 add_to_path_if_exists "${GOPATH}/bin"
 add_to_path_if_exists '/usr/local/heroku/bin'
 add_to_path_if_exists '/usr/local/share/npm/bin'
