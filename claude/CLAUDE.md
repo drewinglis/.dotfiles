@@ -29,3 +29,5 @@ in @working-in-other-repos.md
 
 When opening a PR, open it as ready for review if the repo is owned by the
 `drewinglis` user, and as a draft if it is owned by anyone else.
+
+Also follow these local workflow rules, if they exist: @WORKFLOW.local.md
