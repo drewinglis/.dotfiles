@@ -7,7 +7,6 @@ alias bw-set-session='export BW_SESSION="$(bw unlock --raw)"'
 alias cl='./node_modules/.bin/coffeelint $(find ./* -name "*.coffee" -not -path "./node_modules/*")'
 
 # aliases for ctags
-whence brew >/dev/null && alias ctags='`brew --prefix`/bin/ctags'
 alias ct='ctags -R --exclude=log --exclude=node_modules *'
 
 alias diff='git diff --no-index'

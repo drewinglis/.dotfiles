@@ -18,6 +18,7 @@ shopt -s checkwinsize
 
 [[ -r '/usr/local/etc/profile.d/bash_completion.sh' ]] && . '/usr/local/etc/profile.d/bash_completion.sh'
 [[ -r '/opt/homebrew/etc/profile.d/bash_completion.sh' ]] && . '/opt/homebrew/etc/profile.d/bash_completion.sh'
+[[ -r "${HOME}/.nix-profile/share/bash-completion/bash_completion" ]] && . "${HOME}/.nix-profile/share/bash-completion/bash_completion"
 
 if ! shopt -oq posix; then
   if [ -f /usr/share/bash-completion/bash_completion ]; then
@@ -50,6 +51,13 @@ add_to_path_if_exists "${HOME}/local.conf.d/bin"
 [[ -f "${HOME}/.local/bin/env" ]] && source "${HOME}/.local/bin/env"
 
 [[ -f '/opt/homebrew/bin/brew' ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# In nested login shells (e.g. tmux panes) macOS's path_helper moves the system
+# directories ahead of Nix's, so put Nix's back in front.
+for dir in /nix/var/nix/profiles/default/bin "${HOME}/.nix-profile/bin"; do
+  [[ -d "${dir}" ]] && PATH="${dir}:${PATH//:${dir}/}"
+done
+unset dir
 
 command -v pyenv-virtualenv-init > /dev/null 2>&1 && eval "$( pyenv virtualenv-init - )"
 command -v dircolors >/dev/null 2>&1 && eval "$( dircolors -b ~/.dircolors )"
