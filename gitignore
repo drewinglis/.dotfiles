@@ -5,3 +5,5 @@ tags
 
 .claude/**/*.local.*
 .claude/worktrees
+
+**/.claude/settings.local.json
