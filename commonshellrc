@@ -18,7 +18,7 @@ shopt -s checkwinsize
 
 [[ -r '/usr/local/etc/profile.d/bash_completion.sh' ]] && . '/usr/local/etc/profile.d/bash_completion.sh'
 [[ -r '/opt/homebrew/etc/profile.d/bash_completion.sh' ]] && . '/opt/homebrew/etc/profile.d/bash_completion.sh'
-[[ -r "${HOME}/.nix-profile/share/bash-completion/bash_completion" ]] && . "${HOME}/.nix-profile/share/bash-completion/bash_completion"
+[[ -r "${HOME}/.nix-profile/etc/profile.d/bash_completion.sh" ]] && . "${HOME}/.nix-profile/etc/profile.d/bash_completion.sh"
 
 if ! shopt -oq posix; then
   if [ -f /usr/share/bash-completion/bash_completion ]; then
