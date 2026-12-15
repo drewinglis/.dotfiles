@@ -48,6 +48,37 @@ Two files sit next to this `SKILL.md`:
 
 References to config values below are written as `config.<key>`.
 
+Look for these two files **only** in the directory containing this
+`SKILL.md`. Don't search for them anywhere else — not the working
+directory, the repo, `~/.claude`, other copies of this skill, or
+memory notes that quote their contents. If a file isn't there, use
+the fallback below instead.
+
+### If `config.json` is not found
+
+Resolve each value at runtime, only once it's needed (follow-up mode
+needs none of them):
+
+- `jira_cloud_id` and `jira_host` — call
+  `getAccessibleAtlassianResources`. With one site, use its ID and
+  host; with several, ask the user which one.
+- `default_project` — there is none. Use `--project` or the project
+  prefix of the resolved issue key; if an epic name was passed without
+  `--project`, ask the user for the project.
+- `assignee_account_id` — the current user's account ID from
+  `atlassianUserInfo`.
+- `sprint_field` — run the open-sprints JQL from step 1c for the
+  issue's project, requesting custom fields. The sprint field is the
+  custom field on the first result whose value is a list of sprints
+  including one with `state: "active"`; use that field's ID, and that
+  sprint's ID as the current sprint. If no issue is in an open sprint,
+  leave the sprint unset and say so in the final report.
+
+### If `epic-cache.json` is not found
+
+Treat the cache as empty: resolve epic names by searching Jira, and
+don't create the file.
+
 ---
 
 ## Section 0: Gather context and detect mode
@@ -260,6 +291,10 @@ Always attempt creation — don't check for an existing PR first. If one
 already exists, let `gh` error out and surface the message.
 
 The title matches the commit title verbatim.
+
+If the `mcp__ccd_pr__set_monitor` tool is available, subscribe this
+session to the new PR by calling it with `auto_fix: true` and the PR's
+`url`. If the tool isn't available, skip this.
 
 ### 3e. Report results and offer to open
 
