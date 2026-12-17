@@ -17,6 +17,7 @@ in {
     [
       bashInteractive
       bash-completion
+      claude-code
       pass
       rcm
       tmux
