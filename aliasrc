@@ -84,7 +84,6 @@ alias rlx='DISPLAY=:0 xmodmap ~/.Xmodmap'
 alias RLX=rlx
 alias tad='tmux attach -d'
 alias tda='tmux detach-client -a'
-alias ssh-add='if ! ssh-add; then eval "$(ssh-agent)" && ssh-add; fi'
 alias v='vim'
 
 alias xin='xclip -selection clipboard'
