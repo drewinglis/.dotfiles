@@ -50,6 +50,12 @@ export GPG_TTY=$(tty)
 # Read by ~/bin/pinentry-auto.
 [[ -n "$SSH_CONNECTION" ]] && export PINENTRY_USER_DATA=tty
 
+# Shells outside the desktop session (TTY logins, an old tmux server) miss the
+# session's SSH_AUTH_SOCK, so point them at systemd's ssh-agent.socket.
+if [[ -z "$SSH_AUTH_SOCK" && -S "$XDG_RUNTIME_DIR/openssh_agent" ]]; then
+  export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/openssh_agent"
+fi
+
 [[ -f ~/local.conf.d/bashrc ]] && source ~/local.conf.d/bashrc
 
 [[ -r /usr/share/bash-completion/bash_completion ]] && source /usr/share/bash-completion/bash_completion
