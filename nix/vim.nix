@@ -19,9 +19,9 @@ let
     (fromGitHub {
       owner = "yegappan";
       repo = "lsp";
-      rev = "0110ae71fd10e798e68b1c203735ca2143833d9c";
-      hash = "sha256-A4f9i1WZU/9Qlv1hJeS+MCRlDjy0oDavsFC2IEgNIVE=";
-      date = "2025-06-13";
+      rev = "f3651dfd73f870e20b3b95d960f8771d0d78b575";
+      hash = "sha256-v3zOyw/VDSSQRLWlPywM56BbuOXBh6R0C+pmp3n+AAU=";
+      date = "2026-12-22";
     })
     (fromGitHub {
       owner = "girishji";
