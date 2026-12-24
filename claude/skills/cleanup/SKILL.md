@@ -29,8 +29,8 @@ commands.
 - **No arg** → the worktree containing the CWD is the primary target,
   and the session's sub-agent worktrees (`.claude/worktrees/agent-*`),
   other worktrees the session created in this repo, and other-repo
-  worktrees (see `~/.claude/working-in-other-repos.md`) are swept too.
-  From the parent repo it runs sweep-only.
+  worktrees (see "Working in other repos" in `~/.claude/CLAUDE.md`) are
+  swept too. From the parent repo it runs sweep-only.
 - **With arg** → a branch name (`drewinglis/focused-raman-2b7522`), a
   worktree basename (`focused-raman-2b7522`), or an absolute worktree
   path (works from any repo). Use this from a parent-repo session so

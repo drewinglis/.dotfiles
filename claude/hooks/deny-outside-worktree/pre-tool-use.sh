@@ -4,9 +4,10 @@
 # Denies the tool call when the target file belongs to the same git repository
 # as the session worktree but lives outside that worktree (e.g. the main
 # checkout or a sibling worktree), or when it lives in the main checkout of a
-# different repository (see ~/.claude/working-in-other-repos.md). Files in
-# other repositories' worktrees and non-git paths are allowed. When the session
-# is NOT inside a worktree, files in the session's own repository are allowed.
+# different repository (see "Working in other repos" in ~/.claude/CLAUDE.md).
+# Files in other repositories' worktrees and non-git paths are allowed. When
+# the session is NOT inside a worktree, files in the session's own repository
+# are allowed.
 #
 # Fails open: any unexpected error (missing field, git failure, python
 # failure) allows the tool through rather than blocking editing entirely.
@@ -86,7 +87,7 @@ if [[ -z "$common_dir" ]] || \
 then
   [[ "$file_git_dir" == "$file_common_dir" ]] || exit 0
   jq -nc \
-    --arg reason "File '$abs_file' is in the main checkout of another repository. Create a worktree for it as described in ~/.claude/working-in-other-repos.md. Blocked by deny-outside-worktree hook." \
+    --arg reason "File '$abs_file' is in the main checkout of another repository. Create a worktree for it as described under 'Working in other repos' in ~/.claude/CLAUDE.md. Blocked by deny-outside-worktree hook." \
     '{hookSpecificOutput: {hookEventName: "PreToolUse",
                             permissionDecision: "deny",
                             permissionDecisionReason: $reason}}'
