@@ -9,6 +9,8 @@ let
       ln -s ${pkg}/bin/${bin} $out/bin/g${bin}
     '';
 in {
+  imports = [ ./vim.nix ];
+
   programs.home-manager.enable = true;
 
   home.file = {
@@ -47,6 +49,7 @@ in {
     [
       bashInteractive
       bash-completion
+      gopls
       pass
       rcm
       tmux

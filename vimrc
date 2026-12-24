@@ -6,7 +6,20 @@ if filereadable($HOME .. '/local.conf.d/vimrc')
   source $HOME .. '/local.conf.d/vimrc'
 endif
 
-execute pathogen#infect()
+# The LSP client reads these when it loads. Without its own autocompletion it
+# sets 'omnifunc', which feeds Vim's built-in autocompletion below.
+g:lsp_options = {autoComplete: false}
+g:lsp_servers = [
+  {
+    name: 'golang',
+    filetype: ['go', 'gomod'],
+    path: 'gopls',
+    args: ['serve'],
+    syncInit: true,
+  },
+]
+
+packloadall
 
 syntax enable
 filetype plugin indent on       # load file type plugins + indentation
@@ -72,24 +85,14 @@ nnoremap <leader>ft :execute "e ".substitute(expand("%:p"), '/src/\(.*\)\.\(.*\)
 g:go_def_mode = 'gopls'
 g:go_info_mode = 'gopls'
 
-# lsp config, used below in LspAddServer
-var lspServers = [
-  {
-    name: 'golang',
-    filetype: ['go', 'gomod'],
-    path: $HOME .. '/.goenv/shims/gopls',
-    args: ['serve'],
-    syncInit: v:true,
-  },
-]
-
-# vimcomplete config, used below in VimCompleteOptionsSet
-var vimcompleteOptions = {
-  completor: {
-    noNewlineInCompletionEver: true,
-  },
-}
-g:vimcomplete_tab_enable = 1
+# Built-in insert-mode autocompletion (:h ins-autocompletion), LSP first.
+set autocomplete
+set complete=o^10,.^5,w^5,b^5,u^5
+set completeopt=popup
+inoremap <silent><expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <silent><expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+# Enter accepts the completion without inserting a newline.
+inoremap <silent><expr> <CR>    pumvisible() ? "\<C-y>" : "\<CR>"
 
 augroup drewinglis_generic_autocmds
   autocmd!
@@ -125,9 +128,6 @@ augroup drewinglis_generic_autocmds
   enddef
 
   autocmd BufEnter * GitTags()
-
-  autocmd VimEnter * g:LspAddServer(lspServers)
-  autocmd VimEnter * g:VimCompleteOptionsSet(vimcompleteOptions)
 augroup END
 
 augroup drewinglis_overlength
