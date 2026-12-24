@@ -49,6 +49,7 @@ in {
     [
       bashInteractive
       bash-completion
+      gopls
       pass
       rcm
       tmux

@@ -13,7 +13,7 @@ g:lsp_servers = [
   {
     name: 'golang',
     filetype: ['go', 'gomod'],
-    path: '~/.goenv/shims/gopls',
+    path: 'gopls',
     args: ['serve'],
     syncInit: true,
   },
