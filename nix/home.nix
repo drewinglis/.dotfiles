@@ -23,7 +23,9 @@ in {
     ".gitconfig".source = ../gitconfig;
     ".gitignore".source = ../gitignore;
     ".git_template".source = ../git_template;
-    ".gnupg/gpg-agent.conf".source = ../gnupg/gpg-agent.conf;
+    ".gnupg/gpg-agent.conf".text = builtins.readFile ../gnupg/gpg-agent.conf + ''
+      pinentry-program ${config.home.homeDirectory}/bin/pinentry-auto
+    '';
     ".gnupg/gpg.conf".source = ../gnupg/gpg.conf;
     ".inputrc".source = ../inputrc;
     ".psqlrc".source = ../psqlrc;
