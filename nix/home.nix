@@ -41,6 +41,11 @@ in {
       "${config.home.homeDirectory}/.dotfiles/claude";
   };
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   home.activation.gnupgHome = lib.hm.dag.entryBefore [ "writeBoundary" ] ''
     run install -d -m 700 "$HOME/.gnupg"
   '';
