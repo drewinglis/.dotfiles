@@ -23,13 +23,6 @@ let
       hash = "sha256-v3zOyw/VDSSQRLWlPywM56BbuOXBh6R0C+pmp3n+AAU=";
       date = "2026-12-22";
     })
-    (fromGitHub {
-      owner = "girishji";
-      repo = "vimcomplete";
-      rev = "fc320acbabfb67882ffbe41eaac70de68a419604";
-      hash = "sha256-U9vSPKrdf1FPfD9AaR6CPmdBPf0CNHhwjBRl5qf4+fY=";
-      date = "2025-05-19";
-    })
   ];
 in {
   home.file = {
