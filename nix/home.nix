@@ -15,18 +15,15 @@ in {
     ".aliasrc".source = ../aliasrc;
     ".bash_profile".source = ../bash_profile;
     ".bashrc".source = ../bashrc;
-    ".bazelrc".source = ../bazelrc;
     ".ctags".source = ../ctags;
     ".dircolors".source = ../dircolors;
     ".exportrc".source = ../exportrc;
     ".gitconfig".source = ../gitconfig;
-    ".gitconfig-launchdarkly".source = ../gitconfig-launchdarkly;
     ".gitignore".source = ../gitignore;
     ".git_template".source = ../git_template;
     ".gnupg/gpg-agent.conf".source = ../gnupg/gpg-agent.conf;
     ".gnupg/gpg.conf".source = ../gnupg/gpg.conf;
     ".inputrc".source = ../inputrc;
-    ".lein/profiles.clj".source = ../lein/profiles.clj;
     ".psqlrc".source = ../psqlrc;
     ".tmux.conf".source = ../tmux.conf;
 

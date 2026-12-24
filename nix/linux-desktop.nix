@@ -1,11 +1,6 @@
 { lib, ... }:
 
 {
-  home.file = {
-    ".xinitrc".source = ../tag-xserver/xinitrc;
-    ".Xmodmap".source = ../tag-xserver/Xmodmap;
-  };
-
   xdg.configFile = lib.genAttrs [
     "foot/foot.ini"
     "fuzzel/fuzzel.ini"

@@ -21,11 +21,11 @@
     in {
       homeManagerModules.default = ./nix/home.nix;
 
-      homeConfigurations.mac = mkHome {
+      homeConfigurations.work-mac = mkHome {
         system = "aarch64-darwin";
         username = "drewinglis";
         homeDirectory = "/Users/drewinglis";
-        host = ./nix/hosts/mac.nix;
+        host = ./nix/hosts/work-mac.nix;
       };
 
       homeConfigurations.debian = mkHome {
