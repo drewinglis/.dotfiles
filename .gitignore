@@ -21,9 +21,9 @@ claude/mcp-needs-auth-cache.json
 claude/paste-cache/
 claude/plans/
 claude/plugins/
-claude/policy-limits.json*
+claude/policy-limits.json
 claude/projects/
-claude/remote-settings.json*
+claude/remote-settings.json
 claude/rm-guard/
 claude/scheduled-tasks/
 claude/session-env/
