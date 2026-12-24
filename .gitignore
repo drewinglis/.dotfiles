@@ -10,6 +10,7 @@ claude/.last-update-result.json
 claude/backups/
 claude/bridge-spawn/
 claude/cache/
+claude/cc-plugin-buddy/
 claude/daemon*
 claude/debug/
 claude/file-history/
@@ -23,11 +24,13 @@ claude/plugins/
 claude/policy-limits.json
 claude/projects/
 claude/remote-settings.json
+claude/rm-guard/
 claude/scheduled-tasks/
 claude/session-env/
 claude/sessions/
 claude/settings.json
 claude/shell-snapshots/
+claude/skills/.trash/
 claude/skills/synced/
 claude/state/
 claude/stats-cache.json
