@@ -37,14 +37,14 @@ if ! type -t __git_complete >/dev/null; then
   fi
 fi
 
-function git_alias () {
+git_alias() {
   alias "$1"
   local subcommand=${1#* }
   __git_complete "${1%%=*}" "_git_${subcommand%% *}"
 }
 git_alias gbd='git branch -d'
 # Pretend this is short for "git branch rebase -d".
-function gbrbd () {
+gbrbd() {
   git checkout $@ && git rebase main && git checkout main && git branch -d $@
 }
 __git_complete gbrbd _git_branch
