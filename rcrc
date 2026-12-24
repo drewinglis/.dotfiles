@@ -1,3 +1,3 @@
-EXCLUDES="install.sh brew_install.sh README.md"
+EXCLUDES="install.sh brew_install.sh README.md flake.nix flake.lock nix aliasrc bash_profile bashrc dircolors exportrc inputrc"
 SYMLINK_DIRS="bin claude git_template lein vim"
 UNDOTTED="bin"

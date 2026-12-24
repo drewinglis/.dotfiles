@@ -1,27 +1,38 @@
 {
-  description = "Drew's packages, installed with home-manager";
+  description = "Drew's dotfiles and packages, installed with home-manager";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    home-manager.url = "github:nix-community/home-manager";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { nixpkgs, home-manager, ... }:
     let
-      mkHome = { system, username, homeDirectory }:
+      mkHome = { system, username, homeDirectory, host }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${system};
           modules = [
             ./nix/home.nix
+            host
             { home = { inherit username homeDirectory; }; }
           ];
         };
     in {
+      homeManagerModules.default = ./nix/home.nix;
+
       homeConfigurations.mac = mkHome {
         system = "aarch64-darwin";
         username = "drewinglis";
         homeDirectory = "/Users/drewinglis";
+        host = ./nix/hosts/mac.nix;
+      };
+
+      homeConfigurations.debian = mkHome {
+        system = "x86_64-linux";
+        username = "drew";
+        homeDirectory = "/home/drew";
+        host = ./nix/hosts/debian.nix;
       };
     };
 }

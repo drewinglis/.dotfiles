@@ -1,6 +1,15 @@
 # If not running interactively, don't do anything
 [[ $- == *i* ]] || return
 
+for f in "/etc/profiles/per-user/${USER}/etc/profile.d/hm-session-vars.sh" \
+         "${HOME}/.nix-profile/etc/profile.d/hm-session-vars.sh"; do
+  if [[ -r "${f}" ]]; then
+    source "${f}"
+    break
+  fi
+done
+unset f
+
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
