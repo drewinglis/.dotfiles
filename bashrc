@@ -121,6 +121,4 @@ fi
 
 [[ -f ~/local.conf.d/bashrc ]] && source ~/local.conf.d/bashrc
 
-if command -v direnv >/dev/null; then
-  eval "$(direnv hook bash)"
-fi
+eval "$(direnv hook bash)"
