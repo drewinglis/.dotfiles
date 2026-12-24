@@ -126,5 +126,4 @@ fi
 
 [[ -f ~/local.conf.d/bashrc ]] && source ~/local.conf.d/bashrc
 
-[[ -r /usr/share/bash-completion/bash_completion ]] && source /usr/share/bash-completion/bash_completion
 eval "$(direnv hook bash)"
