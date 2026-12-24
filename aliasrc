@@ -80,8 +80,6 @@ fi
 
 alias rla='source ~/.aliasrc'
 alias rlt='tmux source-file ~/.tmux.conf'
-alias rlx='DISPLAY=:0 xmodmap ~/.Xmodmap'
-alias RLX=rlx
 alias tad='tmux attach -d'
 alias tda='tmux detach-client -a'
 alias v='vim'
