@@ -11,7 +11,14 @@
     let
       mkHome = { system, username, homeDirectory, host }:
         home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${system};
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfreePredicate = pkg:
+              builtins.elem (nixpkgs.lib.getName pkg) [
+                "vim-buffergator"
+                "vim-polyglot"
+              ];
+          };
           modules = [
             ./nix/home.nix
             host

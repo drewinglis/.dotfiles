@@ -6,7 +6,7 @@ if filereadable($HOME .. '/local.conf.d/vimrc')
   source $HOME .. '/local.conf.d/vimrc'
 endif
 
-execute pathogen#infect()
+packloadall
 
 syntax enable
 filetype plugin indent on       # load file type plugins + indentation
