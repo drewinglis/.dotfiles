@@ -60,7 +60,7 @@ in {
       tmux
       universal-ctags
       vim
-    ] ++ lib.optionals stdenv.isDarwin [
+    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
       coreutils-prefixed
       (gPrefixed gnused "sed")
       (gPrefixed getopt "getopt")
