@@ -9,9 +9,16 @@ let
       ln -s ${pkg}/bin/${bin} $out/bin/g${bin}
     '';
 in {
-  home.stateVersion = "25.11";
-
   programs.home-manager.enable = true;
+
+  home.file = {
+    ".aliasrc".source = ../aliasrc;
+    ".bash_profile".source = ../bash_profile;
+    ".bashrc".source = ../bashrc;
+    ".dircolors".source = ../dircolors;
+    ".exportrc".source = ../exportrc;
+    ".inputrc".source = ../inputrc;
+  };
 
   home.packages = with pkgs;
     [
