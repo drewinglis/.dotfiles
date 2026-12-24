@@ -10,5 +10,5 @@
     "swaylock/config"
     "waybar/config.jsonc"
     "waybar/style.css"
-  ] (path: { source = ../tag-wayland/config + "/${path}"; });
+  ] (path: { source = ../config + "/${path}"; });
 }
