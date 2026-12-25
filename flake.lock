@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "agent-skills": {
+      "locked": {
+        "lastModified": 1798166974,
+        "narHash": "sha256-3iwu2NWQ+ltUbJlbDaTgbxnPJdoCOYX+IeIG0II7iPE=",
+        "owner": "drewinglis",
+        "repo": "agent-skills",
+        "rev": "0e73335fa9cbca0f7c98ea788fda1ce780bf2e0d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drewinglis",
+        "repo": "agent-skills",
+        "type": "github"
+      }
+    },
     "claude-code": {
       "inputs": {
         "nixpkgs": [
@@ -60,6 +75,7 @@
     },
     "root": {
       "inputs": {
+        "agent-skills": "agent-skills",
         "claude-code": "claude-code",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"

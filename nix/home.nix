@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, agent-skills, ... }:
 
 let
   # Homebrew installs GNU tools on macOS with a "g" prefix so they don't
@@ -55,7 +55,7 @@ in {
       Also follow these local workflow rules, if they exist:
       @~/.claude/WORKFLOW.local.md
     '';
-    skills = ../claude/skills;
+    skills = agent-skills.lib.skills.dstack // agent-skills.lib.skills.personal;
     hooksDir = ../claude/hooks;
   };
 
