@@ -7,7 +7,7 @@
 
   targets.genericLinux.enable = true;
 
-  home.packages = [ pkgs.go ];
+  home.packages = with pkgs; [ go golangci-lint yq-go ];
 
   home.file.".lein/profiles.clj".source = ../../lein/profiles.clj;
 }
