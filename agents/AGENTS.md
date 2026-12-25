@@ -27,8 +27,6 @@ Before returning a task as done:
 When opening a PR, open it as ready for review if the repo is owned by the
 `drewinglis` user, and as a draft if it is owned by anyone else.
 
-Also follow these local workflow rules, if they exist: @WORKFLOW.local.md
-
 ## Working in other repos
 
 The project repo is the repo the session started in. Any other repo is an
@@ -39,7 +37,8 @@ The project repo is the repo the session started in. Any other repo is an
 2. Always fetch and base your work off the latest main remote branch (usually
    `origin/main`).
 
-Create the worktree with exactly this command, so `/cleanup` can find it:
+Create the worktree with exactly these commands, so the `cleanup` skill can
+find it:
 
 ```
 git -C <repo> fetch origin
@@ -56,5 +55,5 @@ git -C <repo> worktree add --no-track -b drewinglis/<slug> \
   `git push` can't target it. Push with `git push -u origin drewinglis/<slug>`.
 
 When the change is done, commit and push from the worktree and open a PR for
-it. Leave the worktree in place; `/cleanup` from the original session
-removes it after the PR merges.
+it. Leave the worktree in place; the `cleanup` skill removes it after the PR
+merges.

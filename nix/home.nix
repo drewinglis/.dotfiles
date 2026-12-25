@@ -35,13 +35,38 @@ in {
       recursive = true;
     };
 
-    # Claude Code writes its state here, so link the checkout itself rather
-    # than a read-only copy in the store.
-    ".claude".source = config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/.dotfiles/claude";
+    ".claude/statusline".source = ../claude/statusline;
+
+    # Pi reads its instructions and skills from these. The skills link goes
+    # through ~/.claude so both agents see the config files kept beside them.
+    ".config/pi/AGENTS.md".source = ../agents/AGENTS.md;
+    ".agents/skills".source = config.lib.file.mkOutOfStoreSymlink
+      "${config.programs.claude-code.configDir}/skills";
   };
 
-  programs.claude-code.enable = true;
+  programs.claude-code = {
+    enable = true;
+    # The hooks, status line and skills refer to ~/.claude by name.
+    configDir = "${config.home.homeDirectory}/.claude";
+    # The import needs a full path: CLAUDE.md is a link into the store, and a
+    # relative one would be looked up there.
+    context = ''
+      ${builtins.readFile ../agents/AGENTS.md}
+      Also follow these local workflow rules, if they exist:
+      @~/.claude/WORKFLOW.local.md
+    '';
+    skills = ../claude/skills;
+    hooksDir = ../claude/hooks;
+  };
+
+  # Linking files through the old ~/.claude symlink would write them into the
+  # checkout it points to.
+  home.activation.checkClaudeDir = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+    if [[ -L "$HOME/.claude" ]]; then
+      errorEcho "~/.claude is still a symlink. Run scripts/move-claude-state.sh from the dotfiles checkout first."
+      exit 1
+    fi
+  '';
 
   programs.direnv = {
     enable = true;
