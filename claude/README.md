@@ -11,9 +11,6 @@ These stay on each machine, outside this repo:
 - `~/.claude/WORKFLOW.local.md`, for that machine's own workflow rules
 - config files the skills keep beside their `SKILL.md`
 
-A machine whose `~/.claude` is still a symlink to this directory needs
-`scripts/move-claude-state.sh` run once before it switches.
-
 ## Telemetry
 
 Claude Code pushes OTLP metrics straight to Prometheus in the home cluster.

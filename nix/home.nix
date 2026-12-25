@@ -59,15 +59,6 @@ in {
     hooksDir = ../claude/hooks;
   };
 
-  # Linking files through the old ~/.claude symlink would write them into the
-  # checkout it points to.
-  home.activation.checkClaudeDir = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
-    if [[ -L "$HOME/.claude" ]]; then
-      errorEcho "~/.claude is still a symlink. Run scripts/move-claude-state.sh from the dotfiles checkout first."
-      exit 1
-    fi
-  '';
-
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
