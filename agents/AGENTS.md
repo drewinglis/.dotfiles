@@ -37,22 +37,9 @@ The project repo is the repo the session started in. Any other repo is an
 2. Always fetch and base your work off the latest main remote branch (usually
    `origin/main`).
 
-Create the worktree with exactly these commands, so the `cleanup` skill can
-find it:
-
-```
-git -C <repo> fetch origin
-git -C <repo> worktree add --no-track -b drewinglis/<slug> \
-  .claude/worktrees/<slug> origin/HEAD
-```
-
-- The worktree path is relative to the repo, not your shell: `-C` changes into
-  `<repo>` first, so writing `<repo>/.claude/...` would land in
-  `<repo>/<repo>/.claude/...` when `<repo>` is a relative path.
-- `origin/HEAD` is the remote's default branch. If it is missing, run
-  `git -C <repo> remote set-head origin --auto` first.
-- `--no-track` keeps the branch from tracking the default branch, so a bare
-  `git push` can't target it. Push with `git push -u origin drewinglis/<slug>`.
+Create worktrees only with the `new-worktree` skill. Never run
+`git worktree add` yourself: the skill's script gets the location, branch and
+base right, and records the worktree so the `cleanup` skill can find it.
 
 When the change is done, commit and push from the worktree and open a PR for
 it. Leave the worktree in place; the `cleanup` skill removes it after the PR
