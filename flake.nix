@@ -7,10 +7,16 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     claude-code.url = "github:sadjow/claude-code-nix";
     claude-code.inputs.nixpkgs.follows = "nixpkgs";
+    agent-skills.url = "github:drewinglis/agent-skills";
   };
 
-  outputs = { nixpkgs, home-manager, claude-code, ... }:
+  outputs = { nixpkgs, home-manager, claude-code, agent-skills, ... }:
     let
+      homeModule = {
+        imports = [ ./nix/home.nix ];
+        _module.args = { inherit agent-skills; };
+      };
+
       mkHome = { system, username, homeDirectory, host }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
@@ -24,13 +30,13 @@
               ];
           };
           modules = [
-            ./nix/home.nix
+            homeModule
             host
             { home = { inherit username homeDirectory; }; }
           ];
         };
     in {
-      homeManagerModules.default = ./nix/home.nix;
+      homeManagerModules.default = homeModule;
 
       homeConfigurations.work-mac = mkHome {
         system = "aarch64-darwin";

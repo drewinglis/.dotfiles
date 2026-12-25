@@ -32,7 +32,17 @@ home-manager switch --flake ~/.dotfiles#<host>
 ```
 
 Edits take effect only after a switch. `nix flake update` moves nixpkgs, Home
-Manager, Claude Code and the Vim plugins from nixpkgs forward.
+Manager, Claude Code, the agent skills and the Vim plugins from nixpkgs
+forward.
 
 `agents/AGENTS.md` holds the instructions every coding agent gets; `claude/`
-holds Claude Code's hooks and status line, and the skills.
+holds Claude Code's hooks and status line.
+
+The skills come from [agent-skills](https://github.com/drewinglis/agent-skills).
+After merging a change there, run `nix flake update agent-skills` here and
+switch. To try one first, switch with a local checkout:
+
+```sh
+home-manager switch --flake ~/.dotfiles#<host> \
+  --override-input agent-skills path:<checkout>
+```
