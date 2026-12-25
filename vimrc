@@ -86,8 +86,11 @@ g:go_def_mode = 'gopls'
 g:go_info_mode = 'gopls'
 
 # Built-in insert-mode autocompletion (:h ins-autocompletion), LSP first.
-set autocomplete
-set complete=o^10,.^5,w^5,b^5,u^5
+# Vim 9.1 has neither option, and errors on them stop the rest of this file.
+if exists('+autocomplete')
+  set autocomplete
+  set complete=o^10,.^5,w^5,b^5,u^5
+endif
 set completeopt=popup
 inoremap <silent><expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
 inoremap <silent><expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
@@ -103,7 +106,7 @@ augroup drewinglis_generic_autocmds
   autocmd BufEnter,BufWinEnter,CursorHold * :checktime
 
   # set .proto.jinja ft
-  autocmd BufRead,BufNewFile *.proto.jinja setfiletype proto
+  autocmd BufRead,BufNewFile *.proto.jinja set filetype=proto
 
   # Git config specific styles
   autocmd BufRead,BufNewFile .gitmodules setlocal noexpandtab
