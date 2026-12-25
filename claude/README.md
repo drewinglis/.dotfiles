@@ -1,7 +1,18 @@
 # Claude Code config
 
-`~/.claude` is a symlink to this directory. `settings.json` is gitignored, so
-each machine keeps its own copy.
+Home Manager links these files into `~/.claude` (see `nix/home.nix`), next to
+the state Claude Code writes there. `~/.claude/CLAUDE.md` is
+`agents/AGENTS.md`, shared with other agents, plus an import of
+`WORKFLOW.local.md`.
+
+These stay on each machine, outside this repo:
+
+- `~/.claude/settings.json`
+- `~/.claude/WORKFLOW.local.md`, for that machine's own workflow rules
+- config files the skills keep beside their `SKILL.md`
+
+A machine whose `~/.claude` is still a symlink to this directory needs
+`scripts/move-claude-state.sh` run once before it switches.
 
 ## Telemetry
 

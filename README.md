@@ -13,9 +13,8 @@ one machine needs.
 
 ## Setting up a machine
 
-Install Nix with flakes enabled, clone this repo to `~/.dotfiles` (`~/.claude`
-links straight into that checkout), then run Home Manager from its flake the
-first time:
+Install Nix with flakes enabled, clone this repo to `~/.dotfiles`, then run
+Home Manager from its flake the first time:
 
 ```sh
 nix run home-manager/release-26.11 -- switch --flake ~/.dotfiles#<host>
@@ -32,5 +31,8 @@ Edit the files here, then apply them with:
 home-manager switch --flake ~/.dotfiles#<host>
 ```
 
-Edits take effect only after a switch, except under `claude/`. `nix flake
-update` moves nixpkgs, Home Manager and the Vim plugins from nixpkgs forward.
+Edits take effect only after a switch. `nix flake update` moves nixpkgs, Home
+Manager, Claude Code and the Vim plugins from nixpkgs forward.
+
+`agents/AGENTS.md` holds the instructions every coding agent gets; `claude/`
+holds Claude Code's hooks and status line, and the skills.
