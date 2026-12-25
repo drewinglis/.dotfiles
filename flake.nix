@@ -5,16 +5,20 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    claude-code.url = "github:sadjow/claude-code-nix";
+    claude-code.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { nixpkgs, home-manager, ... }:
+  outputs = { nixpkgs, home-manager, claude-code, ... }:
     let
       mkHome = { system, username, homeDirectory, host }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             inherit system;
+            overlays = [ claude-code.overlays.default ];
             config.allowUnfreePredicate = pkg:
               builtins.elem (nixpkgs.lib.getName pkg) [
+                "claude-code"
                 "vim-buffergator"
                 "vim-polyglot"
               ];

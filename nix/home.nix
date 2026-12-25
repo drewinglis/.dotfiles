@@ -41,6 +41,8 @@ in {
       "${config.home.homeDirectory}/.dotfiles/claude";
   };
 
+  programs.claude-code.enable = true;
+
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
