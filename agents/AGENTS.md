@@ -32,13 +32,9 @@ When opening a PR, open it as ready for review if the repo is owned by the
 The project repo is the repo the session started in. Any other repo is an
 "other repo".
 
-1. Always use a worktree when working in a repo outside the main project repo.
-   Create one and use it for your session.
-2. Always fetch and base your work off the latest main remote branch (usually
-   `origin/main`).
-
-Create worktrees only with the `new-worktree` skill. Never run
-`git worktree add` yourself: the skill's script gets the location, branch and
+Always use a worktree when working in a repo outside the main project repo.
+Create it only with the `new-worktree` skill, and use it for your session. Never
+run `git worktree add` yourself: the skill's script gets the location, branch and
 base right, and records the worktree so the `cleanup` skill can find it.
 
 When the change is done, commit and push from the worktree and open a PR for
