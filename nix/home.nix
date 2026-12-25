@@ -81,8 +81,11 @@ in {
     [
       bashInteractive
       bash-completion
+      gh
       gopls
+      jq
       pass
+      python3
       tmux
       universal-ctags
       vim
