@@ -2,11 +2,11 @@
   "nodes": {
     "agent-skills": {
       "locked": {
-        "lastModified": 1798481391,
-        "narHash": "sha256-JBJ/AXFkioQ+rxD8WgGnJDyb2h5HGQVKMoiCnE6fVBM=",
+        "lastModified": 1798499396,
+        "narHash": "sha256-eJD0Z8PcBN0sa6JotaIIHE64tU2tvVGiXqbl5INVZ5g=",
         "owner": "drewinglis",
         "repo": "agent-skills",
-        "rev": "89b8916adccaac0d13375b85cba8a2c841007d0f",
+        "rev": "1d06915cef45e24f56d8d88f3b3ee8f1c3993e3e",
         "type": "github"
       },
       "original": {
