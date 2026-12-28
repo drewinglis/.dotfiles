@@ -28,7 +28,7 @@ When opening a PR, open it as ready for review if the repo is owned by the
 `drewinglis` user, and as a draft if it is owned by anyone else.
 
 After opening a PR, subscribe the session to it if you have a tool for that, so
-that CI results and comments wake you. Then end the turn.
+that CI results and comments wake you. When only waiting is left, end the turn.
 
 ## Working in other repos
 
