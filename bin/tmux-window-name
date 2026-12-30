@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # Prints the tmux window name for a pane: "repo:branch" inside a git
 # repository (including worktrees, where the name is the main repo's), and
