@@ -14,11 +14,11 @@
       theme = "iTerm2 Solarized Dark";
       window-padding-x = 8;
       window-padding-y = 8;
-      cursor-style = "bar";
+      cursor-style = "block";
       mouse-hide-while-typing = true;
       # Remote hosts don't know xterm-ghostty: install its terminfo there, or
       # fall back to xterm-256color.
-      shell-integration-features = "ssh-env,ssh-terminfo";
+      shell-integration-features = "no-cursor,ssh-env,ssh-terminfo";
       # Leave alt+number to tmux, which switches windows with it.
       keybind = lib.concatMap (n: [
         "alt+${toString n}=unbind"
