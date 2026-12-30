@@ -37,6 +37,7 @@
         };
     in {
       homeManagerModules.default = homeModule;
+      homeManagerModules.ghostty = ./nix/ghostty.nix;
 
       homeConfigurations.work-mac = mkHome {
         system = "aarch64-darwin";

@@ -6,7 +6,7 @@ dotfiles and my everyday programs. `flake.nix` defines one config per machine:
 - `work-mac` (macOS) and `debian` (my Debian desktop) run Home Manager on its
   own.
 - NixOS machines import `homeManagerModules.default` from their system
-  config.
+  config, plus `homeManagerModules.ghostty` if they have a display.
 
 `nix/home.nix` holds what every machine gets, and `nix/hosts/` adds what only
 one machine needs.
