@@ -50,7 +50,6 @@ set visualbell
 colorscheme solarized           # Use the solarized dark colorscheme
 
 # Highlight long lines with a 'black' background.
-highlight ColorColumn ctermbg=Black
 highlight OverLength ctermbg=Black
 
 # remove training wheels
@@ -137,18 +136,14 @@ augroup drewinglis_overlength
   autocmd!
 
   # Highlight lines that are too long.
-  def OverLength(m: number): number
-    if m > 0
-      matchdelete(m)
-    endif
+  def OverLength()
     if &textwidth > 0
-      var pattern = '\%' .. (&textwidth + 1)->string() .. 'v.\+'
-      return matchadd('OverLength', pattern, 100)
+      execute $':2match OverLength /\%{&textwidth + 1}v.\+/'
+    else
+      :2match none
     endif
-    return 0
   enddef
 
-  w:m = 0
-  autocmd WinNew * w:m = 0
-  autocmd FileType,BufEnter * w:m = OverLength(get(w:, 'm', 0))
+  autocmd FileType,BufEnter,WinEnter * OverLength()
+  autocmd OptionSet textwidth OverLength()
 augroup END
