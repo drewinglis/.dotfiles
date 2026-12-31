@@ -12,6 +12,8 @@
       font-size = 11;
       # Vim's solarized colorscheme expects the terminal's palette to match.
       theme = "iTerm2 Solarized Dark";
+      # The theme lightens color 8, which Vim's solarized uses as its background.
+      palette = "8=#002b36";
       window-padding-x = 8;
       window-padding-y = 8;
       cursor-style = "block";
